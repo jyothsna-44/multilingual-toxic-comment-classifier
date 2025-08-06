@@ -61,6 +61,7 @@ toxic_web_app/
 ├── model/       # ML models
 ├── app.py       # Main application
 └── README.md
+
 ```
 
 ## 🤝 Contributing
