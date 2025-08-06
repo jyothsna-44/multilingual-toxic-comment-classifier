@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToxiGuard - AI-Powered Comment Analysis</title>
+    <meta name="description" content="Advanced AI-powered toxicity detection for online comments. Analyze text for harmful content with real-time results.">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/static/css/style.css" as="style">
+    <link rel="preload" href="/static/js/app.js" as="script">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🛡️%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-container">
+            <div class="logo-section">
+                <a href="#" class="logo" aria-label="ToxiGuard Home">
+                    <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                    <span class="logo-text">ToxiGuard</span>
+                </a>
+            </div>
+            
+            <nav class="header-nav" role="navigation" aria-label="Main navigation">
+                <div class="nav-controls">
+                    <button 
+                        id="themeToggle" 
+                        class="btn-icon theme-toggle" 
+                        aria-label="Toggle dark mode"
+                        title="Toggle theme"
+                    >
+                        <i class="fas fa-moon" aria-hidden="true"></i>
+                        <i class="fas fa-sun hidden" aria-hidden="true"></i>
+                    </button>
+                    
+                    <div id="auth-buttons" class="auth-buttons">
+                        <button id="loginBtn" class="btn btn-outline">
+                            <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+                            Login
+                        </button>
+                        <button id="registerBtn" class="btn btn-primary">
+                            <i class="fas fa-user-plus" aria-hidden="true"></i>
+                            Register
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content" role="main">
+        <!-- Hero/Splash Section -->
+        <section id="heroSection" class="hero-section" aria-labelledby="hero-title">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-shield-check" aria-hidden="true"></i>
+                        <span>AI-Powered Protection</span>
+                    </div>
+                    
+                    <h1 id="hero-title" class="hero-title">
+                        Protect Your Community with
+                        <span class="gradient-text">Advanced AI</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        Instantly analyze comments for toxicity, harassment, and harmful content. 
+                        Our cutting-edge AI helps create safer online spaces for everyone.
+                    </p>
+                    
+                    <div class="hero-actions">
+                        <button id="getStartedBtn" class="btn btn-hero">
+                            <span class="btn-text">Get Started</span>
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                        
+                        <button id="learnMoreBtn" class="btn btn-outline-hero">
+                            <i class="fas fa-play-circle" aria-hidden="true"></i>
+                            <span>Learn More</span>
+                        </button>
+                    </div>
+                    
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <i class="fas fa-bolt" aria-hidden="true"></i>
+                            <span>Real-time Analysis</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-language" aria-hidden="true"></i>
+                            <span>Multi-language Support</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line" aria-hidden="true"></i>
+                            <span>Detailed Insights</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="floating-card">
+                        <div class="card-header">
+                            <div class="status-indicator"></div>
+                            <span>AI Analysis</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="analysis-bar">
+                                <div class="bar-fill" style="width: 15%; background: var(--success-color);"></div>
+                            </div>
+                            <div class="analysis-text">Safe Content Detected</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section id="analysisSection" class="analysis-section hidden" aria-labelledby="analysis-title">
+            <div class="container">
+                <!-- Input Card -->
+                <div id="inputCard" class="analysis-card">
+                    <div class="card-header">
+                        <h2 id="analysis-title" class="card-title">
+                            <i class="fas fa-microscope" aria-hidden="true"></i>
+                            Analyze Comment
+                        </h2>
+                        <p class="card-description">
+                            Enter the comment you'd like to analyze for potential toxicity and harmful content.
+                        </p>
+                    </div>
+                    
+                    <div class="card-body">
+                        <form id="analysisForm" class="analysis-form" novalidate>
+                            <div class="input-group">
+                                <label for="commentInput" class="input-label">
+                                    Comment Text
+                                    <span class="required" aria-label="required">*</span>
+                                </label>
+                                <div class="textarea-container">
+                                    <textarea
+                                        id="commentInput"
+                                        class="comment-input"
+                                        placeholder="Enter the comment you want to analyze..."
+                                        maxlength="1000"
+                                        rows="4"
+                                        required
+                                        aria-describedby="char-count input-help"
+                                    ></textarea>
+                                    <div class="input-footer">
+                                        <div id="input-help" class="input-help">
+                                            <i class="fas fa-info-circle" aria-hidden="true"></i>
+                                            Maximum 1000 characters
+                                        </div>
+                                        <div id="char-count" class="char-count">
+                                            <span id="charCount">0</span>/1000
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button 
+                                    type="submit" 
+                                    id="analyzeBtn" 
+                                    class="btn btn-primary btn-large"
+                                    aria-describedby="analyze-help"
+                                >
+                                    <span class="btn-text">Analyze Comment</span>
+                                    <i class="fas fa-search" aria-hidden="true"></i>
+                                    <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+                                </button>
+                                <div id="analyze-help" class="form-help">
+                                    Analysis typically takes 1-2 seconds
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Results Card -->
+                <div id="resultsCard" class="analysis-card results-card hidden">
+                    <div class="card-header">
+                        <div class="results-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-chart-bar" aria-hidden="true"></i>
+                                Analysis Results
+                            </h2>
+                            <div class="language-info">
+                                <span id="languageBadge" class="language-badge">
+                                    <i class="fas fa-language" aria-hidden="true"></i>
+                                    Detected: English
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <!-- Overall Score -->
+                        <div class="score-section">
+                            <div class="score-container">
+                                <div class="score-circle">
+                                    <svg class="circle-chart" viewBox="0 0 36 36" aria-hidden="true">
+                                        <path class="circle-bg"
+                                            d="M18 2.0845
+                                            a 15.9155 15.9155 0 0 1 0 31.831
+                                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                                        />
+                                        <path class="circle-fill"
+                                            d="M18 2.0845
+                                            a 15.9155 15.9155 0 0 1 0 31.831
+                                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                                            stroke-dasharray="0, 100"
+                                        />
+                                    </svg>
+                                    <div class="score-value" id="overallScore" aria-live="polite">0%</div>
+                                </div>
+                                <div class="score-label">Overall Toxicity Score</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Detailed Results -->
+                        <div class="results-grid" id="resultsContainer" role="region" aria-label="Detailed analysis results">
+                            <!-- Results will be populated by JavaScript -->
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="results-actions">
+                            <button id="newAnalysisBtn" class="btn btn-outline">
+                                <i class="fas fa-plus" aria-hidden="true"></i>
+                                New Analysis
+                            </button>
+                            <button id="copyBtn" class="btn btn-secondary">
+                                <i class="fas fa-copy" aria-hidden="true"></i>
+                                Copy Results
+                            </button>
+                            <button id="shareBtn" class="btn btn-secondary">
+                                <i class="fas fa-share-alt" aria-hidden="true"></i>
+                                Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden" role="dialog" aria-labelledby="login-title" aria-modal="true">
+        <div class="modal-overlay" aria-hidden="true"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="login-title" class="modal-title">
+                    <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+                    Welcome Back
+                </h3>
+                <button class="close-modal" aria-label="Close login dialog">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            
+            <form id="loginForm" class="modal-form" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail" class="form-label">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="loginEmail" 
+                        class="form-input"
+                        placeholder="Enter your email"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword" class="form-label">Password</label>
+                    <input 
+                        type="password" 
+                        id="loginPassword" 
+                        class="form-input"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="btn-text">Sign In</span>
+                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+            
+            <div class="modal-footer">
+                <p>Don't have an account? 
+                    <button id="showRegister" class="link-button">Create one here</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal hidden" role="dialog" aria-labelledby="register-title" aria-modal="true">
+        <div class="modal-overlay" aria-hidden="true"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="register-title" class="modal-title">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i>
+                    Create Account
+                </h3>
+                <button class="close-modal" aria-label="Close registration dialog">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            
+            <form id="registerForm" class="modal-form" novalidate>
+                <div class="form-group">
+                    <label for="registerName" class="form-label">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="registerName" 
+                        class="form-input"
+                        placeholder="Enter your full name"
+                        required
+                        autocomplete="name"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerEmail" class="form-label">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="registerEmail" 
+                        class="form-input"
+                        placeholder="Enter your email"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="registerPassword" class="form-label">Password</label>
+                    <input 
+                        type="password" 
+                        id="registerPassword" 
+                        class="form-input"
+                        placeholder="Create a password"
+                        required
+                        autocomplete="new-password"
+                        minlength="8"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword" class="form-label">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        class="form-input"
+                        placeholder="Confirm your password"
+                        required
+                        autocomplete="new-password"
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span class="btn-text">Create Account</span>
+                    <i class="fas fa-user-plus" aria-hidden="true"></i>
+                </button>
+            </form>
+            
+            <div class="modal-footer">
+                <p>Already have an account? 
+                    <button id="showLogin" class="link-button">Sign in here</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal hidden" role="dialog" aria-labelledby="profile-title" aria-modal="true">
+        <div class="modal-overlay" aria-hidden="true"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="profile-title" class="modal-title">
+                    <i class="fas fa-user-circle" aria-hidden="true"></i>
+                    Profile
+                </h3>
+                <button class="close-modal" aria-label="Close profile dialog">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+            
+            <div id="profileDetails" class="profile-details">
+                <!-- Profile content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Scripts -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
