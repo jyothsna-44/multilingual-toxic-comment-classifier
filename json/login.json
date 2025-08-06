@@ -1,0 +1,22 @@
+[
+  {
+    "username": "admin",
+    "password": "admin"
+  },
+  {
+    "id": "2",
+    "username": "bob",
+    "email": "bob@gmail.com",
+    "password": "c775e7b757ede630cd0aa1113bd102661ab38829ca52a6422ab782862f268646",
+    "name": "aravind",
+    "created_at": "2025-08-06T09:39:17.974053"
+  },
+  {
+    "id": "3",
+    "username": "jyothsnar2004",
+    "email": "jyothsnar2004@gmail.com",
+    "password": "e98102e8f0c8b4a782926ca2df24059f8362ab9b3a160d78e92ca5c783c0808d",
+    "name": "jyothsna",
+    "created_at": "2025-08-06T14:05:33.163200"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "user_id": "admin",
+    "comment": "i will kill you",
+    "results": {
+      "toxic": "82.99%",
+      "severe_toxic": "1.80%",
+      "obscene": "36.06%",
+      "insult": "35.28%",
+      "identity_hate": "4.32%",
+      "language_detected": "English",
+      "model_used": "Keras (English)",
+      "language": "English"
+    },
+    "timestamp": "2025-08-06T07:01:57.858377",
+    "ip_address": "127.0.0.1"
+  },
+  {
+    "user_id": "admin",
+    "comment": "hi",
+    "results": {
+      "toxic": "12.81%",
+      "severe_toxic": "0.07%",
+      "obscene": "2.20%",
+      "insult": "2.47%",
+      "identity_hate": "0.36%",
+      "language_detected": "English",
+      "model_used": "Keras (English)",
+      "language": "English"
+    },
+    "timestamp": "2025-08-06T07:10:29.072047",
+    "ip_address": "127.0.0.1"
+  },
+  {
+    "user_id": "admin",
+    "comment": "i will kill you man",
+    "results": {
+      "toxic": "85.86%",
+      "severe_toxic": "2.21%",
+      "obscene": "40.29%",
+      "insult": "39.90%",
+      "identity_hate": "4.82%",
+      "language_detected": "English",
+      "model_used": "Keras (English)",
+      "language": "English"
+    },
+    "timestamp": "2025-08-06T07:11:55.351421",
+    "ip_address": "127.0.0.1"
+  },
+  {
+    "id": "1754469372.235659",
+    "user_id": "3",
+    "username": "jyothsna",
+    "comment": "கேவலம், இவ்வளவு அசிங்கமாக நடந்து கொள்ளாதே",
+    "results": {
+      "toxic": "86.07%",
+      "severe_toxic": "25.82%",
+      "obscene": "86.07%",
+      "insult": "51.64%",
+      "identity_hate": "17.21%",
+      "language_detected": "Tamil",
+      "model_used": "XLM-R (Multilingual)",
+      "binary_abuse_probability": "86.07%",
+      "binary_safe_probability": "13.93%",
+      "language": "Tamil"
+    },
+    "timestamp": "2025-08-06T14:06:12.235659",
+    "ip_address": "127.0.0.1"
+  },
+  {
+    "id": "1754469413.09095",
+    "user_id": "3",
+    "username": "jyothsna",
+    "comment": "உன் குடும்பத்தை அழிப்பேன், இது ஒரு கொலை மிரட்டல்",
+    "results": {
+      "toxic": "92.66%",
+      "severe_toxic": "92.66%",
+      "obscene": "55.60%",
+      "insult": "64.87%",
+      "identity_hate": "37.07%",
+      "language_detected": "Tamil",
+      "model_used": "XLM-R (Multilingual)",
+      "binary_abuse_probability": "92.66%",
+      "binary_safe_probability": "7.34%",
+      "language": "Tamil"
+    },
+    "timestamp": "2025-08-06T14:06:53.090950",
+    "ip_address": "127.0.0.1"
+  }
+]
