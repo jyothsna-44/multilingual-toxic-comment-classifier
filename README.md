@@ -1,6 +1,7 @@
 # ToxiScan - Multilingual Toxic Comments Classifier
 
 A web application that detects toxic content in comments using machine learning.
+Online platforms face growing volumes of toxic and abusive content, yet conventional moderation systems often struggle with multilingual, code-mixed, and transliterated text. This project presents a Multilingual Toxic Comment Detection System built around a hybrid architecture combining a Bidirectional Long Short-Term Memory (BiLSTM) network for English text, an XLM-RoBERTa transformer model for multilingual and regional inputs (including Hindi, Tamil, and Malayalam), and a keyword-based rule layer to catch slang and transliterated offensive terms. Deployed as a Flask web application with user authentication, lightweight JSON storage, and visual progress-bar breakdowns across six categories (toxic, severe toxic, obscene, threat, insult, and identity hate), the system achieves 96% accuracy with real-time analysis in roughly 2–3 seconds.
 
 ## ✨ Features
 
